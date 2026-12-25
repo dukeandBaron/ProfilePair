@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {analyze_text} from './dist/engine.mjs';
+const read=(text,t)=>JSON.parse(analyze_text(text,t));
+const sample=fs.readFileSync(new URL('examples/scan.csv',import.meta.url),'utf8');
+const r=read(sample,'0.30');
+assert.deepEqual(r.total.cells,[82,0,1,11,6,5,1,0,38]);
+assert.deepEqual(r.records.filter(o=>o.before===1&&o.after===2).map(o=>o.seq),[97,99,118,129,133]);
+assert.equal(r.total.crossing,3.2);
+assert.deepEqual([r.total.longest_a,r.total.longest_b],[48,48]);
+assert.equal(r.by_line[2].longest_b,22);
+assert.equal(r.by_line[3].p95_b,undefined);
+for(const [t,x] of [['0.10',5.6],['0.20',4],['0.50',2.6],['1.00',0.6]])assert.equal(read(sample,t).total.crossing,x);
+const header='line,seq,truth,before,after\n';
+assert.equal(read(header+'甲,0,0.1,0.4,-0.2','0.3').total.cells[0],1);
+assert.ok(read(header+'a,0,0,0,0\na,2,2,2,2','1').error);
+console.log('ProfilePair regression OK: 192 rows, 4 lines, 5 thresholds, exact decimals, invalid sequence.');

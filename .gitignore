@@ -1,0 +1,18 @@
+/_build/
+/target/
+/dist/
+/.mooncakes/
+/.moonagent/
+node_modules/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Only these four generated fixtures belong in the source tree.
+*.csv
+!examples/tiny.csv
+!examples/scan.csv
+!examples/plan.csv
+!examples/omitted-line.csv
