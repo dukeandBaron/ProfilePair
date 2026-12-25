@@ -1,0 +1,25 @@
+///|
+test "import a checked full report" {
+  let report = @pp.audit_checked(
+    "line,seq,truth,before,after\nM,1,0,2,0\nM,2,0,,0",
+    "0.1",
+    "line,seq,truth\nM,1,0\nM,2,0",
+  )
+  assert_eq(report.total.cells, [0, 0, 0, 1, 0, 0, 1, 0, 0])
+  assert_eq(report.total.longest_a, 1)
+}
+
+///|
+test "two periods under one manifest" {
+  let s = @pp.start_rollup("0.1")
+  for pass in 0..<2 {
+    if pass == 1 {
+      assert_eq(@pp.rewind_rollup(s), "")
+    }
+    assert_eq(@pp.push_rollup(s, "G,1,0,,1", "G,1,0"), "")
+    assert_eq(@pp.push_rollup(s, "G,2,0,,1", "G,2,0"), "")
+  }
+  let summary = @pp.finish_rollup(s)
+  assert_true(summary.contains("\"longest_a\":2"))
+  assert_true(summary.contains("\"paired\":0"))
+}

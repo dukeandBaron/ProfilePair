@@ -25,6 +25,8 @@ A MoonBit library and offline viewer for comparing two ordered measurement runs.
 
 ## 源码构建
 
+**一次运行完整的本地集成检查**　安装下述 MoonBit 和 Node.js，并把 CMake 3.24 以上版本的 CTest 与 Ninja 加入可执行路径后，在项目根目录执行 `ctest -S ci/dashboard.cmake -V`。该命令新建独立工作目录，顺序执行格式、双后端检查、构建与八项测试，输出 JUnit XML。也会创建另一个本地 MoonBit 模块，检查能否只通过公开接口调用本库。详见[检查流程与限制](ci/README.md)。
+
 本版在 Windows 上以 moon 0.1.20261218、moonc v1.0.0-rc3、配套标准库和 Node.js 24 测试。开发需 [MoonBit 工具链](https://www.moonbitlang.com/download/) 和 Node.js 20+。在仓库根目录依次执行。
 
 ```text
