@@ -4,6 +4,8 @@
 
 A MoonBit library and offline viewer for comparing two ordered measurement runs. An optional acquisition manifest catches missing scans, clipped endpoints and reference drift before scoring.
 
+**长测线新入口**　已具备独立采集清单且只需整批汇总时，完成下方源码构建后可运行 `node long.mjs examples/scan.csv 0.30 examples/plan.csv`。该模式在两遍读取之间核对文件内容，以整数分桶精确选择 P95，保留跨块缺口。输出不含逐点记录。详见[长测线方法、复现与负例](docs/rollup.md)。下方原有网页演示仍为 0.2.0 的整批明细功能。
+
 [下载独立 HTML 演示](https://raw.githubusercontent.com/dukeandBaron/ProfilePair/main/examples/offline.html) · [方法与反例](docs/design.md) · [测试数据](examples/scan.csv) · [来源与许可](docs/provenance.md)
 
 ![合成样例的九格分析与补测成本](docs/example.png)
@@ -32,7 +34,9 @@ moon build --target js --release -j 1
 node build.mjs
 node regression.mjs
 node checks/verify.mjs
+node checks/rollup.mjs
 node cli.mjs examples/scan.csv 0.30 examples/plan.csv
+node long.mjs examples/scan.csv 0.30 examples/plan.csv 512
 ```
 
 运行 `node cli.mjs examples/omitted-line.csv 0.30 examples/plan.csv` 应返回非零状态，且标准输出没有报告。去掉最后的清单参数可观察 unverified 状态。使用 `node checks/verify.mjs --large` 可附加十万行边界复核，建议预留足够内存。默认复核包含 388 次输入变动，以及 256 批、892 条测线、37,212 个随机位置的独立整数对照。以上是本地软件测试，不代表测量设备精度。
